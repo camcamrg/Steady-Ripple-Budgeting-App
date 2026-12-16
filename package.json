@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "check:skills": "node scripts/check-skills.mjs"
+    "check:skills": "node scripts/check-skills.mjs",
+    "audit:ci": "npm audit --audit-level=high",
+    "test:rls": "node scripts/rls-isolation-test.mjs"
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",
