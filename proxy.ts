@@ -19,11 +19,11 @@ export async function proxy(request: NextRequest) {
         },
         setAll(cookiesToSet) {
           cookiesToSet.forEach(({ name, value }) =>
-            request.cookies.set(name, value)
+            request.cookies.set(name, value) // owasp-lint:ignore request-scoped cookie for in-pass reads; not sent to the browser
           );
           response = NextResponse.next({ request });
           cookiesToSet.forEach(({ name, value, options }) =>
-            response.cookies.set(name, value, options)
+            response.cookies.set(name, value, options) // owasp-lint:ignore HttpOnly/Secure/SameSite are set by @supabase/ssr via the options argument
           );
         },
       },
