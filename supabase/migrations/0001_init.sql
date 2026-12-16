@@ -31,6 +31,7 @@ create table if not exists public.items (
 );
 
 -- Index so "show my List, soonest first" stays fast as items pile up.
+-- migration-safety:ignore new table in this initial migration, so items_user_due_idx builds on an empty table with no existing rows or concurrent writes to block
 create index if not exists items_user_due_idx
   on public.items (user_id, due_date);
 

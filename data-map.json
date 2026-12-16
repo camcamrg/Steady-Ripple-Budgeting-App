@@ -1,0 +1,20 @@
+[
+  {
+    "field": "public.profiles.display_name",
+    "class": "confidential",
+    "basis": "consent — the user optionally sets a display name for their own account",
+    "retention": "retained for the life of the account; deleted on account deletion via ON DELETE CASCADE from auth.users"
+  },
+  {
+    "field": "public.profiles.monthly_income",
+    "class": "restricted",
+    "basis": "consent — the user enters income to power the budgeting features they chose to use",
+    "retention": "retained for the life of the account; deleted on account deletion via ON DELETE CASCADE from auth.users"
+  },
+  {
+    "field": "public.profiles.current_balance",
+    "class": "restricted",
+    "basis": "consent — the user enters their balance to power the budgeting features they chose to use",
+    "retention": "retained for the life of the account; deleted on account deletion via ON DELETE CASCADE from auth.users"
+  }
+]

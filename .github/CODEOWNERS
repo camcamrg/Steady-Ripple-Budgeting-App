@@ -1,0 +1,12 @@
+# Code owners for the enterprise enforcement machinery (scaffolded by esk-genesis, ADR-0055).
+# A change to these paths cannot merge without a named owner's review, so weakening the gates always
+# takes human sign-off, not just a green check.
+#
+# NOTE: this only takes effect once the repo ruleset REQUIRES review from code owners on these paths.
+# Committing this file is necessary but NOT sufficient; enabling that rule is a one-time repo-settings
+# change (Settings > Rules, or a ruleset with require_code_owner_review on these paths).
+
+/scripts/ci/            @camcamrg
+/gate-manifest.json     @camcamrg
+/.github/workflows/     @camcamrg
+/.github/CODEOWNERS     @camcamrg

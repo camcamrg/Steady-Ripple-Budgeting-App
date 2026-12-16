@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "check:skills": "node scripts/check-skills.mjs",
+    "prepare": "node .githooks/install-hooks.mjs",
     "audit:ci": "npm audit --audit-level=high",
     "test:rls": "node scripts/rls-isolation-test.mjs"
   },

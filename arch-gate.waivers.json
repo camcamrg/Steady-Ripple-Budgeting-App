@@ -1,0 +1,16 @@
+[
+  {
+    "rule": "emptyCatch",
+    "path": "app/login/page.tsx",
+    "reason": "Intentional no-op: localStorage can be blocked (e.g. private mode); the remembered-email convenience is simply skipped. No recovery, retry, or report is appropriate for an optional local convenience.",
+    "approvedBy": "@camcamrg",
+    "expires": "2027-06-16"
+  },
+  {
+    "rule": "emptyCatch",
+    "path": "lib/supabaseServer.ts",
+    "reason": "Intentional no-op: cookies cannot be set while rendering a Server Component; the proxy refreshes the session on the next request instead. This is the documented @supabase/ssr pattern.",
+    "approvedBy": "@camcamrg",
+    "expires": "2027-06-16"
+  }
+]

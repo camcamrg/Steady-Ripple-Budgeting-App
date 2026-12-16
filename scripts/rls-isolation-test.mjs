@@ -61,15 +61,15 @@ async function cleanup() {
   if (aId) {
     try {
       await admin.auth.admin.deleteUser(aId);
-    } catch {
-      /* best-effort cleanup */
+    } catch (e) {
+      console.warn(`cleanup: could not delete a test user (${e?.message}) — delete it in the Supabase dashboard`);
     }
   }
   if (bId) {
     try {
       await admin.auth.admin.deleteUser(bId);
-    } catch {
-      /* best-effort cleanup */
+    } catch (e) {
+      console.warn(`cleanup: could not delete a test user (${e?.message}) — delete it in the Supabase dashboard`);
     }
   }
   console.log("cleanup: test users deleted (items/profiles cascade)");
