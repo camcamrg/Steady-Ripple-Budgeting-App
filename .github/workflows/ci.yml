@@ -62,3 +62,39 @@ jobs:
       # Validates the Week 1 Claude Skills in .claude/skills on every push.
       # The script is dependency-free, so no npm install is needed here.
       - run: node scripts/check-skills.mjs
+
+  security-audit:
+    name: Security audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Fail CI on any HIGH or CRITICAL dependency advisory (R-03 / finding F-03).
+      # Moderate dev-only issues don't block; raise the level if you want them to.
+      - run: npm run audit:ci
+
+  rls-isolation:
+    name: RLS isolation (opt-in)
+    runs-on: ubuntu-latest
+    # Cross-user Row-Level Security regression test (R-04 / AUTHZ-01-02).
+    # It only runs once a THROWAWAY/staging Supabase project's keys are set as repo
+    # secrets. With SUPABASE_SERVICE_ROLE_KEY unset, the step is skipped, so this
+    # never touches production. NEVER point these secrets at the production project.
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Run cross-user RLS isolation test
+        if: ${{ env.SUPABASE_SERVICE_ROLE_KEY != '' }}
+        run: npm run test:rls

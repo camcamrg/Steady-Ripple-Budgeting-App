@@ -5,6 +5,7 @@
 // then does one database job. RLS is the second lock.
 
 import { createSupabaseServerClient } from "@/lib/supabaseServer";
+import { actionError } from "@/lib/actionError";
 
 type Profile = {
   current_balance: number | null;
@@ -28,7 +29,7 @@ export async function getProfile(): Promise<Profile | null> {
     .from("profiles")
     .select("current_balance, monthly_income, reminder_lead_days")
     .maybeSingle();
-  if (error) throw new Error(error.message);
+  if (error) actionError("profile", error);
   return (data ?? null) as Profile | null;
 }
 
@@ -53,5 +54,5 @@ export async function saveMoney(input: {
   }
 
   const { error } = await supabase.from("profiles").upsert(row);
-  if (error) throw new Error(error.message);
+  if (error) actionError("profile", error);
 }

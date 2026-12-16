@@ -5,6 +5,7 @@
 // the browser), then does its one job. RLS is the second lock behind all of this.
 
 import { createSupabaseServerClient } from "@/lib/supabaseServer";
+import { actionError } from "@/lib/actionError";
 
 type ItemType = "bill" | "task";
 type RecurEvery = "day" | "week" | "month" | "year";
@@ -51,7 +52,7 @@ export async function getItems(): Promise<Item[]> {
     .from("items")
     .select("*")
     .order("due_date", { ascending: true, nullsFirst: false });
-  if (error) throw new Error(error.message);
+  if (error) actionError("items", error);
   return (data ?? []) as Item[];
 }
 
@@ -74,7 +75,7 @@ export async function addItem(input: {
     is_recurring: input.is_recurring,
     recurs_every: input.is_recurring ? input.recurs_every : null,
   });
-  if (error) throw new Error(error.message);
+  if (error) actionError("items", error);
 }
 
 // MARK DONE / UNDONE.
@@ -86,7 +87,7 @@ export async function toggleItem(id: string, isDone: boolean): Promise<void> {
   // Un-checking is always simple.
   if (!isDone) {
     const { error } = await supabase.from("items").update({ is_done: false }).eq("id", id);
-    if (error) throw new Error(error.message);
+    if (error) actionError("items", error);
     return;
   }
 
@@ -96,7 +97,7 @@ export async function toggleItem(id: string, isDone: boolean): Promise<void> {
     .select("is_recurring, recurs_every, due_date")
     .eq("id", id)
     .single();
-  if (readErr) throw new Error(readErr.message);
+  if (readErr) actionError("items", readErr);
 
   if (row?.is_recurring && row.recurs_every) {
     // Roll forward: jump to the next due date, stay not-done.
@@ -105,11 +106,11 @@ export async function toggleItem(id: string, isDone: boolean): Promise<void> {
       .from("items")
       .update({ due_date: next, is_done: false })
       .eq("id", id);
-    if (error) throw new Error(error.message);
+    if (error) actionError("items", error);
   } else {
     // One-off item: just mark it done.
     const { error } = await supabase.from("items").update({ is_done: true }).eq("id", id);
-    if (error) throw new Error(error.message);
+    if (error) actionError("items", error);
   }
 }
 
@@ -117,5 +118,5 @@ export async function toggleItem(id: string, isDone: boolean): Promise<void> {
 export async function deleteItem(id: string): Promise<void> {
   const { supabase } = await requireUser();
   const { error } = await supabase.from("items").delete().eq("id", id);
-  if (error) throw new Error(error.message);
+  if (error) actionError("items", error);
 }
