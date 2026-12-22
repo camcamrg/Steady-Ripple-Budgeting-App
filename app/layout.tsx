@@ -10,16 +10,73 @@ import "@fontsource/lexend/600.css";
 import "@fontsource/lexend/700.css";
 import "./globals.css";
 import theme from "./theme";
+import Analytics from "./Analytics";
+import { BRAND } from "@/lib/brand";
+import { SITE } from "@/lib/site";
 
+// SEO / AEO metadata (see ADR-0007). Shared facts come from lib/site + lib/brand
+// so every metadata surface agrees. The og:image / twitter:image are filled in
+// automatically by app/opengraph-image.tsx — no need to list them here.
 export const metadata: Metadata = {
-  title: "Steady Ripple",
-  description:
-    "A calm, ADHD-friendly way to stay on top of your money and your time.",
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: SITE.title,
+    // Child pages set just their name; it becomes e.g. "Account · Steady Ripple".
+    template: `%s · ${BRAND.name}`,
+  },
+  description: SITE.description,
+  applicationName: BRAND.name,
+  keywords: [
+    "ADHD budgeting app",
+    "ADHD-friendly budgeting",
+    "safe to spend",
+    "budgeting and tasks together",
+    "money and time management",
+    "calm budgeting app",
+  ],
+  authors: [{ name: BRAND.name }],
+  creator: BRAND.name,
+  category: "finance",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: BRAND.name,
+    url: SITE.url,
+    title: SITE.title,
+    description: SITE.description,
+    locale: SITE.locale,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE.title,
+    description: SITE.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  // Google Search Console verification (see ADR-0010). Set the token in
+  // NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION; when unset, no tag is emitted.
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+  },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  // Colour the browser chrome to match the app's light/dark background.
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: BRAND.cream },
+    { media: "(prefers-color-scheme: dark)", color: BRAND.charcoal },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -40,6 +97,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </ThemeProvider>
         </AppRouterCacheProvider>
+        {/* Google Analytics — inert unless NEXT_PUBLIC_GA_ID is set. */}
+        <Analytics />
       </body>
     </html>
   );
