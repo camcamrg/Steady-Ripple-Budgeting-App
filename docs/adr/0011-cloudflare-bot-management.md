@@ -33,17 +33,31 @@ committed as code.
 
 ## Decision
 
-On the Cloudflare zone for the custom domain:
+On the Cloudflare zone for the custom domain (**Free plan**). The free
+**Bot Fight Mode** is all-or-nothing — it cannot be given an exception for
+verified/AI crawlers (that granular control is Super Bot Fight Mode, Pro-only),
+and on the free plan a WAF "skip" rule **cannot** skip Bot Fight Mode. Because
+letting AI crawlers in is the whole point (AEO), we **turn Bot Fight Mode off**
+and implement allow/block precisely with WAF custom rules, so AI-crawler access
+is guaranteed and testable:
 
-1. **Allow AI crawlers (req #5):** ensure any "Block AI bots / AI Scrapers and
-   Crawlers" control is set to **Allow**, and add a WAF rule that explicitly
-   *skips* remaining bot protections for verified AI crawler user agents.
-2. **Block malicious bots (req #6):** enable **(Super) Bot Fight Mode** to
-   challenge/block "definitely automated" traffic while allowing verified bots;
-   add WAF custom rules to block known-bad behaviour; add a **rate-limiting** rule
-   on the auth path (`/login`, `/auth/*`); keep Security Level at Medium or above.
-3. Keep the two in order: the **allow** rule for AI/verified bots runs **before**
-   the block rules, so good crawlers are never caught by the malicious-bot net.
+1. **Allow AI crawlers (req #5):** WAF custom rule `Allow verified + AI bots`,
+   placed **first**, matching verified bots (`cf.client.bot`) and the AI-crawler
+   user agents (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, CCBot,
+   Applebot); action **Skip → all remaining custom rules**.
+2. **Block malicious bots (req #6):** WAF custom rule `Challenge bad bots` —
+   action **Managed Challenge** when the user agent is empty or
+   `cf.threat_score ge 10`; plus a **rate-limiting** rule on the auth path
+   (`/login`, `/auth/*`): 10 requests / 10s per IP → **Block** (Managed Challenge
+   on rate limiting is Pro-only).
+3. Order matters: the allow rule runs **before** the challenge rule, so good
+   crawlers are skipped before the bad-bot net runs.
+
+**Verified 2026-12-22** (curl against the live edge, `steadyripple.app`):
+`GPTBot` → `200`, `ClaudeBot` → `200`, a normal browser UA → `200`, and an empty
+user agent → `403 cf-mitigated: challenge`. This is the intended "allow AI,
+block bad" behaviour. If the site later moves to a Pro plan, Super Bot Fight Mode
+can restore Bot Fight Mode *with* a verified/AI-bot allowance.
 
 ## Consequences
 
