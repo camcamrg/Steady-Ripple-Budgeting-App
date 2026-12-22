@@ -56,8 +56,8 @@ data.
 
 ## How to verify (after deploy)
 
-1. `https://steadyripple.vercel.app/robots.txt` and `/sitemap.xml` load correctly.
-2. `https://steadyripple.vercel.app/opengraph-image` renders the share image.
+1. `https://steadyripple.app/robots.txt` and `/sitemap.xml` load correctly.
+2. `https://steadyripple.app/opengraph-image` renders the share image.
 3. View source on `/` — the `<script type="application/ld+json">` and the FAQ text
    are present in the server HTML.
 4. [Google Rich Results Test](https://search.google.com/test/rich-results) and the

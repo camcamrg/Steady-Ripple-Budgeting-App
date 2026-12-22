@@ -11,9 +11,9 @@ the edge, the app can never be read or cited. At the same time, the app holds
 sensitive financial data, so malicious/automated abuse (credential-stuffing,
 scraping for resale, vulnerability scanners) should be challenged or blocked.
 
-The app is served by Vercel at `steadyripple.vercel.app`. To apply Cloudflare's
-edge controls we put a **custom domain on Cloudflare** (orange-cloud / proxied)
-in front of Vercel. The app's own `robots.ts` already *invites* AI crawlers; this
+The app's Vercel origin is `steadyripple.vercel.app`; the public domain
+**`steadyripple.app`** is registered on Cloudflare Registrar and proxied
+(orange-cloud) in front of Vercel so Cloudflare's edge controls apply. The app's own `robots.ts` already *invites* AI crawlers; this
 ADR records the matching edge policy. Edge settings live in the Cloudflare
 dashboard, not in this repo, so they are documented here and in
 [`docs/cloudflare-bot-settings.md`](../cloudflare-bot-settings.md) rather than

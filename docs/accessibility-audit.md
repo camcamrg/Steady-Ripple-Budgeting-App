@@ -47,7 +47,7 @@ Deepened the shared tertiary brand token in `lib/brand.ts` from `#C2703F` to
 ## How to re-test with WAVE (after deploy)
 
 1. Deploy the branch, then open [wave.webaim.org](https://wave.webaim.org/).
-2. Enter `https://steadyripple.vercel.app/` and run it; confirm 0 contrast errors.
+2. Enter `https://steadyripple.app/` and run it; confirm 0 contrast errors.
 3. Repeat for `/login`.
 4. Sign in and re-run WAVE on `/home`, `/list`, `/account` to cover the authed
    screens the automated pass couldn't reach.

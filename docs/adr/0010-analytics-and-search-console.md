@@ -46,5 +46,5 @@ Console property in Google, then set the two environment variables in Vercel.
   gtag means we own the page-view-on-navigation logic (small) instead of a library.
 - **Next steps:** In Google, create the GA4 property and verify the site in Search
   Console; set `NEXT_PUBLIC_GA_ID` and `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` in
-  Vercel; submit `https://steadyripple.vercel.app/sitemap.xml` in Search Console.
+  Vercel; submit `https://steadyripple.app/sitemap.xml` in Search Console.
   If stricter privacy is wanted later, consider a cookieless or consent-gated setup.

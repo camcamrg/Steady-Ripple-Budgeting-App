@@ -10,7 +10,7 @@ import { BRAND } from "./brand";
  * is stripped so callers can safely append paths.
  */
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://steadyripple.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://steadyripple.app"
 ).replace(/\/$/, "");
 
 export const SITE = {
