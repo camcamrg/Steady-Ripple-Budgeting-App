@@ -16,15 +16,17 @@ const cspReportOnly = [
   "object-src 'none'",
   "frame-ancestors 'none'",
   "form-action 'self'",
-  "img-src 'self' data: blob:",
+  // 'self', inline data, and the Google Analytics pixel host.
+  "img-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com",
   "font-src 'self' data:",
   // Emotion / MUI inject inline <style> tags, so styles need 'unsafe-inline'.
   "style-src 'self' 'unsafe-inline'",
   // Next.js injects a small inline bootstrap script; 'unsafe-inline' keeps the
   // app working while we observe in Report-Only mode. Tighten to a nonce later.
-  "script-src 'self' 'unsafe-inline'",
-  // Supabase REST, Auth, and Realtime (websocket).
-  "connect-src 'self' https://*.supabase.co wss://*.supabase.co",
+  // googletagmanager.com serves the Google Analytics (gtag) script (ADR-0010).
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+  // Supabase REST, Auth, and Realtime (websocket); Google Analytics collect.
+  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com",
 ].join("; ");
 
 const securityHeaders = [

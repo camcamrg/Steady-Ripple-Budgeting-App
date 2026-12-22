@@ -1,6 +1,7 @@
 "use client";
 
 import { createTheme } from "@mui/material/styles";
+import { BRAND } from "@/lib/brand";
 
 /**
  * Steady Ripple's design system theme — the single source of truth for how the app
@@ -48,10 +49,10 @@ const theme = createTheme({
     light: {
       palette: {
         primary: {
-          // Deep teal — grounded and calm.
-          main: "#1F5B56",
+          // Deep teal — grounded and calm. (Shared brand token.)
+          main: BRAND.teal,
           light: "#3C7E78",
-          dark: "#143D39",
+          dark: BRAND.tealDark,
           contrastText: "#FFFFFF",
         },
         secondary: {
@@ -62,8 +63,9 @@ const theme = createTheme({
           contrastText: "#FFFFFF",
         },
         tertiary: {
-          // Warm terracotta / mustard accent — the cozy "dopamine" pop.
-          main: "#C2703F",
+          // Warm terracotta accent — the cozy "dopamine" pop. Main is a shared
+          // brand token, deepened to pass WCAG AA as text on cream (see ADR-0008).
+          main: BRAND.terracotta,
           light: "#D89A6B",
           dark: "#9A5329",
           contrastText: "#FFFFFF",
@@ -72,12 +74,12 @@ const theme = createTheme({
         warning: { main: "#B7791F" },
         error: { main: "#C0453B" },
         background: {
-          // Soft cream, warm and easy on the eyes.
-          default: "#FBF7F0",
+          // Soft cream, warm and easy on the eyes. (Shared brand token.)
+          default: BRAND.cream,
           paper: "#FFFFFF",
         },
         text: {
-          primary: "#2A2420", // warm near-black
+          primary: BRAND.ink, // warm near-black (shared brand token)
           secondary: "#5F564E",
         },
         divider: "#E8E0D4",
@@ -112,8 +114,8 @@ const theme = createTheme({
         warning: { main: "#D6A94E" },
         error: { main: "#E07A70" },
         background: {
-          // Deep charcoal slate — cozy, not pure black.
-          default: "#1C2023",
+          // Deep charcoal slate — cozy, not pure black. (Shared brand token.)
+          default: BRAND.charcoal,
           paper: "#262B2F",
         },
         text: {

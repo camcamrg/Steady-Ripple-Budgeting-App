@@ -63,6 +63,31 @@ jobs:
       # The script is dependency-free, so no npm install is needed here.
       - run: node scripts/check-skills.mjs
 
+  seo-aeo:
+    name: SEO / AEO
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      # Week 9 (ADR-0009): fail if a change drops the SEO/AEO foundation —
+      # robots/sitemap/manifest/OG files, layout metadata, or landing JSON-LD.
+      # Dependency-free, so no npm install is needed here.
+      - run: node scripts/check-seo-aeo.mjs
+
+  accessibility:
+    name: Accessibility
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      # Week 9 (ADR-0009): static a11y guardrails (lang, zoom, tabIndex, themed
+      # colours). The jsx-a11y rules run in the `lint` job above. Dependency-free.
+      - run: node scripts/check-a11y.mjs
+
   security-audit:
     name: Security audit
     runs-on: ubuntu-latest
