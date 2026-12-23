@@ -103,12 +103,12 @@ merging into `main` launches.
 ### What I Did
 
 I added structured data, robots.txt, sitemap, manifest, OG image, canonical URL on the real domain. Ran an accessibility audit and found a contrast failure and deepened the brand color which then passed the re-check. I set up a custom domain on Cloudflare and configured it to allow AI crawlers and challenge/block bad bots.
-I also added two CI gates (SEO/AEO & Accessibility) that run on every push/PR. I added the site to Google Search Consul & Analytics which will allow me to review traffic in realtime and see how well it does in searches.
+I also added two CI gates (SEO/AEO & Accessibility) that run on every push/PR. I added the site to Google Search Console & Analytics which will allow me to review traffic in realtime and see how well it does in searches.
 
 ### What I Learned
 
 I learned a bit about how AI bots and SEO crawlers are handled. For one AI bots are used to train models or give direct answers by going through the content on your site, while SEO crawlers index the sites pages to drive traffic back to the site and robots.txt gives guardrails to what they do.
-Robots.txt usually splits AI bots into 2 categories, training models which it blocks and live AI search bots that it allows so that the site can be cited in conversational answers. SEO crawlers on the other hand are usually allowed full access and just have backend paths and duplicate search parameters blocked. Basically allow SEO crawlers so people can find you and filter AI bots based on intent, block trading allow search.
+Robots.txt usually splits AI bots into 2 categories, training models which it blocks and live AI search bots that it allows so that the site can be cited in conversational answers. SEO crawlers on the other hand are usually allowed full access and just have backend paths and duplicate search parameters blocked. Basically allow SEO crawlers so people can find you and filter AI bots based on intent, block training allow search.
 
 ---
 
