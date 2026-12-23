@@ -44,12 +44,45 @@ Deepened the shared tertiary brand token in `lib/brand.ts` from `#C2703F` to
   theme; large (48px min) tap targets; the Lexend typeface (chosen for reading
   fluency); the theme-wide AA intent for all other colour pairs.
 
-## How to re-test with WAVE (after deploy)
+## WAVE verification on the live site (2026-12-23)
 
-1. Deploy the branch, then open [wave.webaim.org](https://wave.webaim.org/).
-2. Enter `https://steadyripple.app/` and run it; confirm 0 contrast errors.
+Re-run against the deployed site at `https://steadyripple.app`, evaluating the
+**real rendered DOM** (axe-core 4.10 injected into the live page — the engine the
+WAVE browser extension uses), in both themes:
+
+| Page | Theme | Errors | Contrast errors | Other WCAG 2.2 AA violations |
+|---|---|:--:|:--:|:--:|
+| `/` (landing) | Dark | 0 | 0 | 0 |
+| `/` (landing) | Light | 0 | 0 | 0 |
+| `/login` | Dark | 0 | 0 | 0 |
+
+Each page carries `lang="en"`, a `<main>` landmark, exactly one `<h1>`, and (on
+`/login`) an email `<input>` tied to its `<label>`. The A-01 contrast fix holds in
+light mode.
+
+### ⚠️ The WAVE *online* tool (wave.webaim.org) is unreliable for this app
+
+Running `https://steadyripple.app/` through the online tool reports two **false**
+findings — "1 Error: Language missing or invalid" and "1 Alert: No page regions".
+Root cause (verified): the online tool loads the page in an iframe on its own
+origin; the Next.js app's JavaScript then re-executes cross-origin, hits its React
+error boundary, and replaces the real document with Next's error page
+(`<html id="__next_error__">`, which has no `lang` and no `<main>`). The online tool
+scores that error page, not the real site. The served HTML is correct — `lang="en"`
+and `<main>` are both present in the raw response and in the real rendered DOM.
+
+This is a known limitation of the WAVE online tool with React / Next.js single-page
+apps. **Use the WAVE browser extension instead.**
+
+## How to re-test with the WAVE browser extension
+
+1. Install the **WAVE Evaluation Tool** extension (WebAIM) for Chrome or Firefox.
+   The extension evaluates the real page in place and avoids the cross-origin
+   re-render problem above.
+2. Open `https://steadyripple.app/`, click the extension icon; confirm 0 errors and
+   0 contrast errors.
 3. Repeat for `/login`.
-4. Sign in and re-run WAVE on `/home`, `/list`, `/account` to cover the authed
-   screens the automated pass couldn't reach.
-5. The browser extension version of WAVE can test the live, signed-in pages
-   directly.
+4. Sign in via the magic link, then run the extension on `/home`, `/list`, and
+   `/account` to cover the authed screens the automated public pass can't reach.
+   (The online tool cannot sign in, so the extension is the only option for these.)
+5. Toggle dark / light mode and re-run to cover both themes.
